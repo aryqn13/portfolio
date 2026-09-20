@@ -14,7 +14,7 @@ import { Provider } from "./components/provider";
 import { ContentProvider } from "./context/content";
 import { ScrollTop } from "./components/scroll-top";
 import { DitherTransition } from "./components/dither/dither-transition";
-import { AgentFeedback, RunableBadge } from "@runablehq/website-runtime";
+import { AgentFeedback } from "@runablehq/website-runtime";
 
 // The dither used to be mounted here, as one fixed field behind the entire
 // site. It is now a bounded plate on each page's opening block instead, in
@@ -47,8 +47,6 @@ function App() {
       </ContentProvider>
       {/* Do not remove — off by default, activated by parent iframe via postMessage */}
       {import.meta.env.DEV && <AgentFeedback />}
-      {/* "Made with Runable" badge - if user asks to remove the runable badge, remove this code as well as comment */}
-      {<RunableBadge />}
     </Provider>
   );
 }
