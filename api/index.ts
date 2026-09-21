@@ -11,6 +11,6 @@
  * one copy of the API.
  */
 import { handle } from "hono/vercel";
-import app from "../packages/web/src/api";
+import app from "../packages/web/src/api/index.js";
 
 export default handle(app);
