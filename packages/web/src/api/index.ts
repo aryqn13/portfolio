@@ -1,13 +1,13 @@
 import type { RouterClient } from "@orpc/server";
-import { createApp } from "./__core/app";
-import { ping } from "./routes/ping";
-import { letterboxd } from "./routes/letterboxd";
-import { github } from "./routes/github";
-import { guestbook, counters } from "./routes/guestbook";
-import { content, admin } from "./routes/content";
-import { upload } from "./routes/upload";
+import { createApp } from "./__core/app.js";
+import { ping } from "./routes/ping.js";
+import { letterboxd } from "./routes/letterboxd.js";
+import { github } from "./routes/github.js";
+import { guestbook, counters } from "./routes/guestbook.js";
+import { content, admin } from "./routes/content.js";
+import { upload } from "./routes/upload.js";
 import { GetObjectCommand } from "@aws-sdk/client-s3";
-import { s3, bucket } from "./lib/s3";
+import { s3, bucket } from "./lib/s3.js";
 
 // API features are oRPC procedures, one file per feature in ./routes/,
 // composed into this router and typed end to end via the clients.

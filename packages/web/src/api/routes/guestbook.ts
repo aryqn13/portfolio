@@ -1,9 +1,9 @@
 import { z } from "zod";
 import { desc, eq, sql } from "drizzle-orm";
 import { ORPCError } from "@orpc/server";
-import { base } from "../__core/app";
-import { db } from "../database";
-import * as schema from "../database/schema";
+import { base } from "../__core/app.js";
+import { db } from "../database/index.js";
+import * as schema from "../database/schema.js";
 
 const nameSchema = z
   .string()

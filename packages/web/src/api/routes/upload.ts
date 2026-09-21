@@ -1,8 +1,8 @@
 import { z } from "zod";
 import { PutObjectCommand } from "@aws-sdk/client-s3";
 import { getSignedUrl } from "@aws-sdk/s3-request-presigner";
-import { adminOnly } from "../lib/admin-auth";
-import { s3, bucket } from "../lib/s3";
+import { adminOnly } from "../lib/admin-auth.js";
+import { s3, bucket } from "../lib/s3.js";
 
 /**
  * Studio uploads. The browser asks for a presigned PUT, sends the file straight

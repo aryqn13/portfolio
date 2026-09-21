@@ -1,5 +1,5 @@
-import { base } from "../__core/app";
-import { cached, fetchText } from "../lib/cache";
+import { base } from "../__core/app.js";
+import { cached, fetchText } from "../lib/cache.js";
 
 const LETTERBOXD_USER = "aryqn13";
 const TTL = 30 * 60 * 1000; // 30 min

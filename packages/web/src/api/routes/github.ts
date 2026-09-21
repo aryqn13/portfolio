@@ -1,5 +1,5 @@
-import { base } from "../__core/app";
-import { cached, fetchJson } from "../lib/cache";
+import { base } from "../__core/app.js";
+import { cached, fetchJson } from "../lib/cache.js";
 
 const USER = "aryqn13";
 const TTL = 60 * 60 * 1000; // 1 hour

@@ -1,6 +1,6 @@
 import { createHmac, timingSafeEqual } from "node:crypto";
 import { ORPCError } from "@orpc/server";
-import { base } from "../__core/app";
+import { base } from "../__core/app.js";
 
 /**
  * Single-owner auth. There is exactly one operator (me), so there is no user

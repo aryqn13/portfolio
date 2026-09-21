@@ -1,15 +1,15 @@
 import { z } from "zod";
 import { eq } from "drizzle-orm";
 import { ORPCError } from "@orpc/server";
-import { base } from "../__core/app";
-import { db } from "../database";
-import * as schema from "../database/schema";
+import { base } from "../__core/app.js";
+import { db } from "../database/index.js";
+import * as schema from "../database/schema.js";
 import {
   adminOnly,
   checkPassword,
   issueToken,
   verifyToken,
-} from "../lib/admin-auth";
+} from "../lib/admin-auth.js";
 
 /**
  * Content overrides. Each row is one editable block; the client merges these
