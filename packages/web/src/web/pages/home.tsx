@@ -1,115 +1,71 @@
-import { Link } from "wouter";
-import { ArrowRight } from "lucide-react";
-import { Nav } from "../components/nav";
-import { Hero } from "../components/sections/hero";
-import { About } from "../components/sections/about";
-import {
-  SkillsPreview,
-  WorkPreview,
-  PagePreview,
-  FooterSocials,
-} from "../components/sections/previews";
-import { Reveal } from "../components/reveal";
-import { pages } from "../config/content";
+import type { ReactNode } from "react";
+import { PageShell } from "../components/page-shell";
+import { Company } from "../components/sidebar";
+import { Composer, Story, VisitorPosts } from "../components/wall";
+import { Marked } from "../components/marked";
 import { useContent } from "../context/content";
 
+/** One row of the Info table: grey label on the left, value on the right. */
+function Fact({ label, children }: { label: string; children: ReactNode }) {
+  return (
+    <div className="grid grid-cols-[92px_minmax(0,1fr)] gap-3 py-1 sm:grid-cols-[110px_minmax(0,1fr)]">
+      <dt className="text-right text-[11px]" style={{ color: "var(--grey)" }}>
+        {label}:
+      </dt>
+      <dd className="text-[12px]" style={{ color: "var(--silver)" }}>
+        {children}
+      </dd>
+    </div>
+  );
+}
+
 /**
- * The home page carries the whole story: opening, the short bio, what I can
- * operate, a real preview of the work, then a preview of everything else.
- * Nothing important should require a second click.
- *
- * The only page without a contributions graph, by design.
+ * The profile. The old Wall and Info tabs, merged: who I am and where I
+ * work at the top, as the Info tab's table, then a short wall under it.
+ * Friends live in the sidebar.
  */
 export default function Home() {
-  const { profile } = useContent();
-  /* Work and About each have their own preview block above, so the index
-     carries only what has no preview yet. */
-  const rest = pages.filter(
-    (page) => page.path !== "/" && page.path !== "/work" && page.path !== "/about",
-  );
+  const { profile, positioning, bio, education } = useContent();
 
   return (
-    <div className="grain vignette relative min-h-screen">
-      <Nav />
+    <PageShell label="Home" info={false}>
+      <h2 className="fb-box-head text-[12px]">information</h2>
+      <dl className="px-0.5 pt-2.5">
+        <Fact label="works at">
+          <Company />, {profile.role}
+          <span className="slug ml-1.5">since {profile.since}</span>
+        </Fact>
+        <Fact label="job title">Growth Engineer</Fact>
+        <Fact label="education">
+          {education.degree}, {education.period.split(" to ").pop()}
+        </Fact>
+        <Fact label="current city">{profile.location}</Fact>
+      </dl>
 
-      <main className="relative mx-auto w-full max-w-[1120px] px-5 pb-10 sm:px-8 xl:px-0">
-        <Hero />
-        <About />
-        <SkillsPreview />
-        <WorkPreview />
-
-        {/* Index of everything else, each row with a look at what is inside. */}
-        <section className="py-14">
-          <Reveal>
-            <div className="flex items-baseline gap-4">
-              <span className="slug" style={{ color: "var(--silver)" }}>
-                05
-              </span>
-              <span className="slug">Index</span>
-              <span className="hairline mb-1 flex-1" />
-            </div>
-          </Reveal>
-
-          <ul className="mt-6">
-            {rest.map((page, i) => (
-              <li key={page.path}>
-                <Reveal delay={i * 0.05}>
-                  <div className="border-b py-5" style={{ borderColor: "var(--edge)" }}>
-                    {/* -my-2 py-2 min-h-10 keeps the tap target at 40px on a
-                        phone without changing the desktop rhythm. */}
-                    <Link
-                      to={page.path}
-                      className="group -my-2 flex min-h-10 items-baseline gap-5 py-2"
-                    >
-                      <span className="slug w-8 shrink-0">{page.index}</span>
-                      <span
-                        className="display-tight text-[clamp(1.9rem,5.5vw,3.4rem)] transition-colors duration-300"
-                        style={{ color: "var(--grey-hi)" }}
-                        onMouseEnter={(e) => {
-                          e.currentTarget.style.color = "var(--white)";
-                        }}
-                        onMouseLeave={(e) => {
-                          e.currentTarget.style.color = "var(--grey-hi)";
-                        }}
-                      >
-                        {page.label}
-                      </span>
-                      <ArrowRight
-                        size={20}
-                        style={{ color: "var(--grey)" }}
-                        className="ml-auto self-center transition-transform duration-500 group-hover:translate-x-2"
-                      />
-                    </Link>
-
-                    <div className="mt-4 pl-0 sm:pl-13">
-                      <PagePreview path={page.path} />
-                    </div>
-                  </div>
-                </Reveal>
-              </li>
-            ))}
-          </ul>
-        </section>
-
-        <footer
-          className="flex flex-wrap items-center justify-between gap-x-6 gap-y-5 border-t py-8"
-          style={{ borderColor: "var(--edge)" }}
-        >
-          <span className="slug">
-            Aryan, {new Date().getFullYear()}. Bengaluru.
-          </span>
-
-          <FooterSocials />
-
-          <a
-            href={`mailto:${profile.email}`}
-            className="slug link-underline -my-2 inline-flex min-h-10 items-center py-2 normal-case"
+      <h2 className="fb-box-head mt-5 text-[12px]">about me</h2>
+      <div className="space-y-2 px-0.5 pt-2.5">
+        {bio.map((paragraph) => (
+          <p
+            key={paragraph.slice(0, 24)}
+            className="max-w-[68ch] text-[12px] leading-[1.6]"
             style={{ color: "var(--silver)" }}
           >
-            {profile.email}
-          </a>
-        </footer>
-      </main>
-    </div>
+            <Marked>{paragraph}</Marked>
+          </p>
+        ))}
+      </div>
+
+      <h2 className="fb-box-head mt-5 text-[12px]">wall</h2>
+      <div className="pt-2.5">
+        <Composer />
+      </div>
+
+      <ul className="mt-3">
+        <Story text={positioning.join(" ")} meta="status" />
+
+
+        <VisitorPosts limit={3} />
+      </ul>
+    </PageShell>
   );
 }
