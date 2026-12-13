@@ -3,70 +3,73 @@
 
 @custom-variant dark (&:is(.dark *));
 
-/* ─── Neon on a wet street. The ink family carries a blue-violet cast so the
-   greys read as night rather than as a dev default, and one neon accent does
-   the pointing. Roughly 60 ink / 30 type and surfaces / 10 neon, with the
-   remaining colour coming from imagery, which now sits in full colour at rest.
-   See design.md. ─── */
+/* ─── The Social Network. A 2009 profile page on a worn paper ground: a blue
+   bar across the top, a sidebar of boxes on the left, tabs and a wall on the
+   right. Small type, square corners, hairline borders in a pale blue-grey,
+   photographs in black and white until you reach for them.
+
+   The token NAMES are inherited from the old dark theme on purpose, so every
+   section that reads var(--white) or var(--silver) keeps working: --white is
+   now "the strongest ink" and --ink is now "the sheet". See design.md. ─── */
 :root {
   --black: #000000;
-  --ink: #07060b;
-  --ink-2: #0d0b13;
-  --ink-3: #141119;
-  --ink-4: #1e1a26;
-  --edge: #2a2434;
-  --edge-hi: #423a52;
-  --grey: #7a7288;
-  --grey-hi: #9c93ab;
-  --silver: #cfc7d9;
-  --white: #faf7fd;
 
-  /* The accent. Neon magenta, a Fallen Angels nod. It carries links, marks,
-     active states, key CTAs and the dither field. Never a large fill: it is
-     the 10, not the 60. --mark on --ink is ~6.1:1, fine for links and large
-     text; --mark-hi for hover, --mark-dim for rules and low-key edges. */
-  --mark: #ff2e9a;
-  --mark-hi: #ff5cb0;
-  --mark-dim: #b81f6f;
+  /* Surfaces, lightest to darkest. */
+  --paper: #e6e6e1; /* the poster's grainy ground, behind the sheet */
+  --ink: #ffffff; /* the sheet itself */
+  --ink-2: #f7f7f7; /* box fills, composer, hover rows */
+  --ink-3: #eceff5; /* inputs, tiles, the pale blue fill */
+  --ink-4: #d8dfea; /* badges, the selected tab's tint */
 
-  /* Corner radii. The system used to be near-square (2px) on purpose. It now
-     carries a small, consistent curve so cards and image tiles feel less like
-     cut paper. Still restrained: this is a softening, not a pill shape.
-     --r-chip  tags, buttons, inputs
-     --r-tile  skill tiles, thumbnails, small cards
-     --r-card  panels and full cards
-     --r-img   image cards and media
-     The photo deck stays at its own 20px, which predates these. */
-  --r-chip: 6px;
-  --r-tile: 8px;
-  --r-card: 12px;
-  --r-img: 10px;
+  /* Rules. */
+  --edge: #d8dfea;
+  --edge-hi: #bdc7d8;
 
-  --radius: 8px;
+  /* Type, quietest to loudest. */
+  --grey: #8b8b8b; /* timestamps, meta */
+  --grey-hi: #666666; /* secondary labels */
+  --silver: #333333; /* body copy */
+  --white: #1a1a1a; /* names, headings, strong */
+
+  /* The blue. Links, names in the feed, the bar, the Post button. */
+  --mark: #3b5998;
+  --mark-hi: #2d4373;
+  --mark-dim: #6d84b4;
+  --bar-top: #6d84b4;
+  --bar-bottom: #3b5998;
+  --bar-edge: #133783;
+
+  /* 2009 had square corners. A 2px tooth on buttons and inputs, nothing else. */
+  --r-chip: 2px;
+  --r-tile: 0px;
+  --r-card: 0px;
+  --r-img: 0px;
+
+  --radius: 2px;
   --background: var(--ink);
   --foreground: var(--white);
-  --card: var(--ink-2);
+  --card: var(--ink);
   --card-foreground: var(--white);
-  --popover: var(--ink-2);
+  --popover: var(--ink);
   --popover-foreground: var(--white);
-  --primary: var(--white);
-  --primary-foreground: var(--ink);
+  --primary: var(--mark);
+  --primary-foreground: #ffffff;
   --secondary: var(--ink-3);
   --secondary-foreground: var(--white);
-  --muted-foreground: var(--silver);
-  --accent: var(--ink-4);
+  --muted-foreground: var(--grey-hi);
+  --accent: var(--ink-3);
   --accent-foreground: var(--white);
-  --destructive: var(--silver);
+  --destructive: #c0392b;
   --border: var(--edge);
-  --input: var(--edge);
-  --ring: var(--grey-hi);
+  --input: var(--edge-hi);
+  --ring: var(--mark-dim);
 }
 
 @theme inline {
-  --radius-sm: 6px;
-  --radius-md: 8px;
-  --radius-lg: 12px;
-  --radius-xl: 16px;
+  --radius-sm: 2px;
+  --radius-md: 2px;
+  --radius-lg: 3px;
+  --radius-xl: 4px;
 
   --color-ink: var(--ink);
   --color-ink-2: var(--ink-2);
@@ -81,6 +84,7 @@
   --color-mark: var(--mark);
   --color-mark-hi: var(--mark-hi);
   --color-mark-dim: var(--mark-dim);
+  --color-paper: var(--paper);
 
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -101,10 +105,13 @@
   --color-input: var(--input);
   --color-ring: var(--ring);
 
-  /* Strong and solid for headings, Times for reading, mono for labels. */
-  --font-display: "Archivo", "Helvetica Neue", Arial, sans-serif;
-  --font-body: "Tinos", "Times New Roman", Times, serif;
-  --font-mono: "Geist Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  /* One family for everything, the way the real thing did it. Archivo is kept
+     for exactly one job: the lowercase poster wordmark. */
+  --font-ui: "Lucida Grande", Tahoma, Verdana, Arial, sans-serif;
+  --font-display: var(--font-ui);
+  --font-body: var(--font-ui);
+  --font-mono: var(--font-ui);
+  --font-mark: "Archivo", "Helvetica Neue", Arial, sans-serif;
 }
 
 @layer base {
@@ -113,236 +120,283 @@
   }
 
   html {
-    scroll-behavior: smooth;
     -webkit-font-smoothing: antialiased;
-    text-rendering: optimizeLegibility;
-    /* The decorative glows sit outside the column on purpose. Clip them at the
-       root so a phone never gets a sideways scroll. `clip` rather than
-       `hidden`, so nothing here becomes a scroll container. */
     overflow-x: clip;
   }
 
+  /* 2009 type is small. On big monitors the whole page scales up a step
+     rather than floating as a narrow strip in the middle. */
+  @media (min-width: 1680px) {
+    html {
+      zoom: 1.15;
+    }
+  }
+  @media (min-width: 2200px) {
+    html {
+      zoom: 1.35;
+    }
+  }
+
   body {
-    background-color: var(--ink);
-    color: var(--white);
-    font-family: var(--font-body);
-    font-size: 1.125rem;
-    line-height: 1.72;
+    background-color: var(--paper);
+    color: var(--silver);
+    font-family: var(--font-ui);
+    font-size: 14px;
+    line-height: 1.5;
     overflow-x: hidden;
   }
 
-  ::selection {
-    background: var(--mark);
-    color: var(--ink);
+  a {
+    color: inherit;
   }
 
-  ::-webkit-scrollbar {
-    width: 9px;
-  }
-  ::-webkit-scrollbar-track {
-    background: var(--ink);
-  }
-  ::-webkit-scrollbar-thumb {
-    background: var(--edge);
-  }
-  ::-webkit-scrollbar-thumb:hover {
-    background: var(--edge-hi);
+  ::selection {
+    background: var(--ink-4);
+    color: var(--white);
   }
 }
 
 @layer components {
+  /* ── Type ─────────────────────────────────────────────────────────────── */
+
+  /* Was a mono uppercase label. Now the small grey meta line under every
+     name: timestamps, locations, counts. */
   .slug {
-    font-family: var(--font-mono);
-    font-size: 0.6875rem;
-    letter-spacing: 0.2em;
-    text-transform: uppercase;
+    font-family: var(--font-ui);
+    font-size: 11px;
+    line-height: 1.4;
     color: var(--grey);
   }
 
-  /* Desktop nav links. They sit right next to the wordmark, so they borrow
-     its family instead of the mono tag treatment used for wayfinding labels
-     elsewhere — a third typeface at that distance read as a mismatch. */
-  .nav-link {
-    font-family: var(--font-display);
-    font-weight: 600;
-    font-size: 0.94rem;
-    letter-spacing: -0.01em;
-  }
-
-  .display {
-    font-family: var(--font-display);
-    font-weight: 700;
-    letter-spacing: -0.035em;
-    line-height: 0.98;
-  }
-
+  .display,
   .display-tight {
-    font-family: var(--font-display);
+    font-family: var(--font-ui);
+    font-weight: 700;
+    letter-spacing: 0;
+    line-height: 1.25;
+  }
+
+  /* The poster's title: lowercase, heavy, tight. Used once per page at most. */
+  .wordmark {
+    font-family: var(--font-mark);
     font-weight: 800;
-    letter-spacing: -0.05em;
-    line-height: 0.9;
+    letter-spacing: -0.045em;
+    line-height: 1;
+    text-transform: lowercase;
   }
 
   .prose-serif p {
-    max-width: 70ch;
+    max-width: 72ch;
   }
 
-  /* Written as **phrase** in the content and parsed at render. Colour only,
-     no background, no weight change: the sentence keeps its rhythm. */
+  /* **phrase** in content. Blue and bold, like a tagged name in a post. */
   .mark {
     color: var(--mark);
+    font-weight: 700;
   }
 
-
-  /* Grain carries the texture everywhere the dither does not, which is now most
-     of the page: the dither is bounded to each page's opening plate. So this
-     sits between its two previous values. It was 0.075 when it was the only
-     texture in the system, then 0.022 while a full screen dither covered
-     everything and two competing noise fields read as mud. At 0.05 it holds the
-     flat areas together without fighting the plate it overlaps. */
-  .grain::before {
-    content: "";
-    position: fixed;
-    inset: -60%;
-    z-index: 60;
-    pointer-events: none;
-    opacity: 0.05;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E");
-    animation: grain-shift 6s steps(5) infinite;
+  .fb-link {
+    color: var(--mark);
+    cursor: pointer;
+  }
+  .fb-link:hover {
+    text-decoration: underline;
   }
 
-  .vignette::after {
+  /* The 2009 Info tab separated entries with a dotted rule. */
+  .dotted-top {
+    border-top: 1px dotted var(--edge-hi);
+  }
+
+  /* Old helpers, kept so nothing that still uses them breaks. */
+  .link-underline:hover {
+    text-decoration: underline;
+  }
+  .hairline {
+    height: 1px;
+    background: var(--edge);
+  }
+  .dotted {
+    height: 1px;
+    background-image: linear-gradient(to right, var(--edge-hi) 0 1px, transparent 1px 3px);
+    background-size: 3px 1px;
+    background-repeat: repeat-x;
+  }
+
+  /* ── The paper ────────────────────────────────────────────────────────── */
+
+  /* The poster is printed on rough stock. A fixed, still noise layer over the
+     paper ground, under the sheet. It does not move: 2009 did not animate. */
+  .paper {
+    position: relative;
+    background-color: var(--paper);
+  }
+  .paper::before {
     content: "";
     position: fixed;
     inset: 0;
-    z-index: 55;
+    z-index: 0;
     pointer-events: none;
-    background: radial-gradient(
-      ellipse at 50% 35%,
-      transparent 42%,
-      rgba(0, 0, 0, 0.72) 100%
-    );
+    opacity: 0.55;
+    mix-blend-mode: multiply;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.45 0 0 0 0 0.45 0 0 0 0 0.42 0 0 0 0.35 0'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)'/%3E%3C/svg%3E");
   }
 
-  /* The floating nav island. Not a full-bleed bar — a rounded glass card
-     that sits clear of the viewport edge with the page visible around it.
-     Real backdrop-blur plus a translucent, slightly warm-dark fill (matching
-     --ink-3, not plain black) and a hairline border, so it reads as frosted
-     glass over the page rather than a flat panel. */
-  .glass-nav {
-    background: rgba(13, 11, 19, 0.58);
-    backdrop-filter: blur(20px) saturate(160%);
-    -webkit-backdrop-filter: blur(20px) saturate(160%);
-    border: 1px solid rgba(250, 247, 253, 0.09);
-    box-shadow: 0 8px 28px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.04);
+  /* ── The bar ──────────────────────────────────────────────────────────── */
+
+  .fb-bar {
+    background: linear-gradient(to bottom, var(--bar-top), var(--bar-bottom) 85%);
+    border-bottom: 1px solid var(--bar-edge);
+    color: #ffffff;
+  }
+  .fb-bar-link {
+    color: #ffffff;
+    font-weight: 700;
+    font-size: 11px;
+    padding: 0 8px;
+    min-height: 40px;
+    display: inline-flex;
+    align-items: center;
+  }
+  .fb-bar-link:hover,
+  .fb-bar-link[aria-current="page"] {
+    background: rgba(255, 255, 255, 0.14);
   }
 
-  .hairline {
-    height: 1px;
-    background: linear-gradient(to right, var(--edge), transparent);
+  /* ── Boxes ────────────────────────────────────────────────────────────── */
+
+  /* A sidebar box. The header is a pale blue strip with a bold label and an
+     optional link on the right, exactly as the poster's "Information" and
+     "Friends" boxes. */
+  .fb-box-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    border-top: 1px solid var(--edge-hi);
+    background: var(--ink-3);
+    padding: 3px 7px;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--mark);
+  }
+  .fb-box-body {
+    padding: 8px 7px 12px;
+    font-size: 11px;
+    color: var(--silver);
   }
 
-  .link-underline {
-    position: relative;
+  /* ── Tabs ─────────────────────────────────────────────────────────────── */
+
+  .fb-tab {
+    display: inline-flex;
+    align-items: center;
+    min-height: 26px;
+    margin-bottom: -1px;
+    border: 1px solid transparent;
+    border-bottom: none;
+    background: var(--ink-4);
+    padding: 3px 11px;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--mark);
+    white-space: nowrap;
   }
-  /* The underline is the accent, not the text colour. A link stays quiet until
-     you reach for it, then answers in neon. */
-  .link-underline::after {
-    content: "";
-    position: absolute;
-    left: 0;
-    bottom: -2px;
+  .fb-tab:hover {
+    background: var(--edge-hi);
+  }
+  .fb-tab[aria-current="page"] {
+    border-color: var(--edge-hi);
+    background: var(--ink);
+    color: var(--silver);
+  }
+
+  /* ── Controls ─────────────────────────────────────────────────────────── */
+
+  /* The blue Post / Share button. */
+  .fb-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    border: 1px solid;
+    border-color: #4b67a1 #29447e #1a356e;
+    background: linear-gradient(to bottom, #6d84b4, #5b74a8);
+    box-shadow: inset 0 1px 0 #8a9cc2;
+    padding: 3px 12px;
+    font-size: 11px;
+    font-weight: 700;
+    color: #ffffff;
+    cursor: pointer;
+  }
+  .fb-btn:active {
+    background: #4f6aa3;
+    box-shadow: none;
+  }
+  .fb-btn:disabled {
+    opacity: 0.55;
+    cursor: default;
+  }
+
+  /* The grey secondary button. */
+  .fb-btn-quiet {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    border: 1px solid;
+    border-color: #c5c6c8 #b6b7b9 #999999;
+    background: #f6f7f8;
+    padding: 3px 10px;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--silver);
+    cursor: pointer;
+  }
+  .fb-btn-quiet:hover {
+    background: #e9ebee;
+  }
+
+  .fb-input {
     width: 100%;
-    height: 1px;
-    background: var(--mark);
-    transform: scaleX(0);
-    transform-origin: left;
-    transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+    border: 1px solid var(--edge-hi);
+    background: #ffffff;
+    padding: 5px 6px;
+    font-size: 12px;
+    color: var(--white);
+    outline: none;
   }
-  .link-underline:hover::after {
-    transform: scaleX(1);
-  }
-
-  /* Faint dotted rule used to separate blocks */
-  .dotted {
-    background-image: linear-gradient(
-      to right,
-      var(--edge) 0 2px,
-      transparent 2px 6px
-    );
-    background-size: 6px 1px;
-    background-repeat: repeat-x;
-    height: 1px;
+  .fb-input:focus {
+    border-color: var(--mark-dim);
   }
 
-  /* Self-scrolling skill row on the home page. The track holds the tag
-     list twice back to back; animating exactly -50% moves it one full set
-     and lands back on an identical frame, so the loop has no seam. Fades at
-     both edges via mask instead of a hard clip, so a tag never looks cut
-     off mid-glyph. */
-  .marquee-edge {
-    -webkit-mask-image: linear-gradient(
-      to right,
-      transparent,
-      black 8%,
-      black 92%,
-      transparent
-    );
-    mask-image: linear-gradient(
-      to right,
-      transparent,
-      black 8%,
-      black 92%,
-      transparent
-    );
+  /* ── The poster's photo treatment (see components/portrait.tsx) ─────── */
+  .duotone img {
+    filter: url(#poster-duotone);
+    transition: filter 0.5s ease;
   }
-  .marquee-track {
-    animation: marquee-scroll var(--marquee-duration, 26s) linear infinite;
+  .duotone:hover img,
+  .group:hover .duotone img {
+    filter: none;
   }
-  .marquee-track-reverse {
-    animation-direction: reverse;
-  }
-  .group:hover .marquee-track {
-    animation-play-state: paused;
-  }
-}
 
-@keyframes marquee-scroll {
-  from {
-    transform: translateX(0);
-  }
-  to {
-    transform: translateX(-50%);
-  }
-}
+  /* ── Photographs ──────────────────────────────────────────────────────── */
 
-@keyframes grain-shift {
-  0%,
-  100% {
-    transform: translate(0, 0);
+  /* Every portrait in the poster is black and white. Here they all are too,
+     until you reach for one. */
+  .bw {
+    filter: grayscale(1) contrast(1.08);
+    transition: filter 0.5s ease;
   }
-  20% {
-    transform: translate(-3%, 2%);
-  }
-  40% {
-    transform: translate(2%, -3%);
-  }
-  60% {
-    transform: translate(-2%, -2%);
-  }
-  80% {
-    transform: translate(3%, 1%);
+  .bw:hover,
+  .group:hover .bw {
+    filter: grayscale(0) contrast(1);
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-  .grain::before {
-    animation: none;
-  }
-  .marquee-track {
-    animation: none;
+  .bw,
+  .duotone img {
+    transition: none;
   }
 }
