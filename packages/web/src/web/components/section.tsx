@@ -4,55 +4,46 @@ import { cn } from "../lib/utils";
 
 interface SectionProps {
   id: string;
-  reel: string;
+  /** Legacy index from the old numbered layout. No longer rendered. */
+  reel?: string;
+  /** Short label for the box header, e.g. "Experience". */
   slug: string;
-  title: string;
+  /** Optional bold line under the strip. Most boxes do without. */
+  title?: string;
   lead?: ReactNode;
   children: ReactNode;
   className?: string;
 }
 
-/** Every section header is identical: index, label, rule, headline, lead. */
-export function Section({
-  id,
-  reel,
-  slug,
-  title,
-  lead,
-  children,
-  className,
-}: SectionProps) {
+/**
+ * Every block in the main column is a profile box: a pale blue strip with the
+ * label in bold blue, then the title as a plain bold line and the lead in
+ * grey under it. Same anatomy as the sidebar boxes, one size up.
+ */
+export function Section({ id, slug, title, lead, children, className }: SectionProps) {
   return (
-    <section
-      id={id}
-      className={cn("relative scroll-mt-24 py-16 md:py-24", className)}
-    >
+    <section id={id} className={cn("relative scroll-mt-16 py-4", className)}>
       <Reveal>
-        <div className="mb-10 md:mb-14">
-          <div className="flex items-baseline gap-4">
-            {/* The index is the one repeating wayfinding mark on every page, so
-                it is where the accent earns its keep: a neon pulse down the
-                left edge of the whole site for almost no surface area. */}
-            <span className="slug" style={{ color: "var(--mark)" }}>
-              {reel}
-            </span>
-            <span className="slug">{slug}</span>
-            <span className="hairline mb-1 flex-1" />
+        <h2 className="fb-box-head text-[12px]">{slug}</h2>
+        {title || lead ? (
+          <div className="px-0.5 pt-2.5 pb-3">
+            {title ? (
+              <p className="text-[13px] font-bold" style={{ color: "var(--white)" }}>
+                {title}
+              </p>
+            ) : null}
+            {lead ? (
+              <div
+                className="max-w-[70ch] text-[12px] leading-[1.5]"
+                style={{ color: "var(--grey-hi)" }}
+              >
+                {lead}
+              </div>
+            ) : null}
           </div>
-
-          <h2
-            className="display mt-5 text-[clamp(2rem,4.4vw,3.3rem)]"
-            style={{ color: "var(--white)" }}
-          >
-            {title}
-          </h2>
-
-          {lead ? (
-            <div className="mt-4 max-w-[64ch]" style={{ color: "var(--silver)" }}>
-              {lead}
-            </div>
-          ) : null}
-        </div>
+        ) : (
+          <div className="pb-3" />
+        )}
       </Reveal>
 
       {children}
@@ -63,8 +54,8 @@ export function Section({
 export function Tag({ children }: { children: ReactNode }) {
   return (
     <span
-      className="slug rounded-[var(--r-chip)] border px-2 py-1"
-      style={{ color: "var(--grey-hi)", borderColor: "var(--edge)" }}
+      className="inline-block border px-1.5 py-px text-[11px]"
+      style={{ color: "var(--mark)", borderColor: "var(--edge)", background: "var(--ink-3)" }}
     >
       {children}
     </span>
