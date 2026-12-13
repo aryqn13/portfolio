@@ -12,7 +12,6 @@ const Studio = lazy(() => import("./pages/studio"));
 import { Provider } from "./components/provider";
 import { ContentProvider } from "./context/content";
 import { ScrollTop } from "./components/scroll-top";
-import { AgentFeedback } from "@runablehq/website-runtime";
 
 function App() {
   return (
@@ -41,8 +40,6 @@ function App() {
           <Route component={NotFound} />
         </Switch>
       </ContentProvider>
-      {/* Do not remove — off by default, activated by parent iframe via postMessage */}
-      {import.meta.env.DEV && <AgentFeedback />}
     </Provider>
   );
 }
