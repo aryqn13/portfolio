@@ -78,7 +78,7 @@ export const defaultSocials: Social[] = [
   {
     id: "spotify",
     label: "Spotify",
-    handle: "Listen along",
+    handle: "listen along",
     url: "https://open.spotify.com/user/vk7vpuwhgmtqd1sb4ees0gx8q?si=c3fe5509351d453e",
     icon: "spotify",
     note: "Playlists, mostly hip hop and film scores",
@@ -119,7 +119,7 @@ export const defaultSocials: Social[] = [
   },
   {
     id: "email",
-    label: "Email",
+    label: "email",
     handle: "aryangrajput13@gmail.com",
     url: "mailto:aryangrajput13@gmail.com",
     icon: "mail",
