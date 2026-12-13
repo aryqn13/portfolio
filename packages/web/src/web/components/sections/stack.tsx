@@ -1,32 +1,42 @@
+import { Fragment } from "react";
 import { Section } from "../section";
 import { Reveal } from "../reveal";
-import { Marked } from "../marked";
-import { SkillGrid } from "./skills-grid";
 import { useContent } from "../../context/content";
 
+/**
+ * The toolkit, set the way a 2009 Info tab set "Activities" and
+ * "Interests": a grey label on the left, the items as comma separated blue
+ * links on the right. No tiles, no logos.
+ */
 export function Stack() {
-  const { skills, sharpening } = useContent();
+  const { skills } = useContent();
+  const columns = [skills.growth, skills.engineering];
 
   return (
-    <Section
-      id="stack"
-      reel="03"
-      slug="Toolkit"
-      title="Two columns, one job."
-      lead="The split is real but the boundary is not. Distribution decisions turn into schema decisions faster than anyone admits."
-    >
-      <div className="grid gap-px md:grid-cols-2">
-        <SkillGrid column={skills.growth} delay={0} />
-        <SkillGrid column={skills.engineering} delay={0.08} />
-      </div>
-
-      <Reveal delay={0.14}>
-        <p
-          className="mt-8 border-l-2 pl-5 text-[1.05rem] italic"
-          style={{ borderColor: "var(--edge-hi)", color: "var(--silver)" }}
-        >
-          <Marked>{sharpening}</Marked>
-        </p>
+    <Section id="stack" slug="skills">
+      <Reveal>
+        <dl className="px-0.5">
+          {columns.map((column) => (
+            <div
+              key={column.label}
+              className="grid grid-cols-[92px_minmax(0,1fr)] gap-3 py-1 sm:grid-cols-[110px_minmax(0,1fr)]"
+            >
+              <dt className="text-right text-[11px]" style={{ color: "var(--grey)" }}>
+                {column.label}:
+              </dt>
+              <dd className="text-[12px] leading-[1.6]">
+                {column.groups
+                  .flatMap((group) => group.items)
+                  .map((item, i, all) => (
+                    <Fragment key={item}>
+                      <span className="fb-link">{item}</span>
+                      {i < all.length - 1 ? <span style={{ color: "var(--silver)" }}>, </span> : null}
+                    </Fragment>
+                  ))}
+              </dd>
+            </div>
+          ))}
+        </dl>
       </Reveal>
     </Section>
   );
