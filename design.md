@@ -1,9 +1,8 @@
 # Design system
 
-A six tab personal site styled as a 2009 social network profile, after the
+A four tab personal site styled as a 2009 social network profile, after the
 fan poster for *The Social Network* (a profile page with the film's lowercase
-title dropped into the wall). Built on the Runable managed template (Bun,
-Vite, React, Hono, Drizzle).
+title dropped into the wall). Built with Bun, Vite, React, Hono and Drizzle.
 
 The reference is the *era*, not the brand: no Facebook logo, wordmark or
 name anywhere. The bar carries the owner's name as a lowercase wordmark.
