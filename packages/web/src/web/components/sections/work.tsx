@@ -1,153 +1,98 @@
-import { useState } from "react";
-import { Section, Tag } from "../section";
-import { Reveal } from "../reveal";
+import { useState, type ReactNode } from "react";
+import { Section } from "../section";
 import { Marked } from "../marked";
 import { Lightbox } from "../lightbox";
 import { useContent } from "../../context/content";
-import type { Experience, Shot } from "../../config/content";
-import { KIND_LABEL, groupByCompany } from "../../lib/experience";
+import type { Shot } from "../../config/content";
+import { groupByCompany } from "../../lib/experience";
 
-/** Thumbnail strip of proof of work. Click opens the shot full size. */
+/** Grey label on the left, value on the right: the 2009 Info tab row. */
+function Row({ label, children }: { label: string; children: ReactNode }) {
+  return (
+    <div className="grid grid-cols-[92px_minmax(0,1fr)] gap-3 py-[3px] sm:grid-cols-[110px_minmax(0,1fr)]">
+      <dt className="text-right text-[11px] leading-[1.6]" style={{ color: "var(--grey)" }}>
+        {label}:
+      </dt>
+      <dd className="min-w-0 text-[12px] leading-[1.55]" style={{ color: "var(--silver)" }}>
+        {children}
+      </dd>
+    </div>
+  );
+}
+
+/** Proof of work as small thumbnails in a row. Click opens the shot full size. */
 function Shots({ shots }: { shots: Shot[] }) {
   const [open, setOpen] = useState<number | null>(null);
 
   return (
-    <div className="mt-6">
-      <span className="slug">Proof of work</span>
-      <div className="mt-2.5 flex flex-wrap gap-2">
+    <>
+      <div className="flex flex-wrap gap-1.5">
         {shots.map((shot, i) => (
           <button
             key={`${shot.src}-${i}`}
             type="button"
-            aria-label={shot.caption ?? `Open screenshot ${i + 1}`}
+            aria-label={shot.caption ?? `open screenshot ${i + 1}`}
             title={shot.caption}
             onClick={() => setOpen(i)}
-            className="h-16 w-24 overflow-hidden rounded-[var(--r-tile)] border transition-colors sm:h-[4.6rem] sm:w-28"
-            style={{ borderColor: "var(--edge)", background: "var(--ink-3)" }}
-            onMouseEnter={(e) => {
-              e.currentTarget.style.borderColor = "var(--mark)";
-            }}
-            onMouseLeave={(e) => {
-              e.currentTarget.style.borderColor = "var(--edge)";
-            }}
+            className="group border p-0.5 hover:border-[var(--mark-dim)]"
+            style={{ borderColor: "var(--edge)" }}
           >
-            <img
-              src={shot.src}
-              alt={shot.caption ?? ""}
-              loading="lazy"
-              className="h-full w-full scale-100 object-cover opacity-85 transition duration-500 hover:scale-[1.04] hover:opacity-100"
-            />
+            <span className="duotone relative block h-[50px] w-[72px] overflow-hidden">
+              <img src={shot.src} alt={shot.caption ?? ""} className="absolute inset-0 h-full w-full object-cover" />
+            </span>
           </button>
         ))}
       </div>
-
       <Lightbox shots={shots} index={open} onClose={() => setOpen(null)} onIndex={setOpen} />
-    </div>
+    </>
   );
 }
 
-function Role({ job }: { job: Experience }) {
-  return (
-    <div>
-      <ul className="space-y-3.5">
-        {job.points.map((point) => (
-          <li
-            key={point.slice(0, 30)}
-            className="flex gap-3.5 text-[1.02rem] leading-[1.68]"
-            style={{ color: "var(--silver)" }}
-          >
-            <span className="mt-1 shrink-0" style={{ color: "var(--grey)" }}>
-              /
-            </span>
-            <span>
-              <Marked>{point}</Marked>
-            </span>
-          </li>
-        ))}
-      </ul>
-
-      {job.stack?.length ? (
-        <div className="mt-5 flex flex-wrap gap-2">
-          {job.stack.map((item) => (
-            <Tag key={item}>{item}</Tag>
-          ))}
-        </div>
-      ) : null}
-
-      {job.shots?.length ? <Shots shots={job.shots} /> : null}
-    </div>
-  );
-}
-
+/**
+ * Experience as the 2009 Info tab's "Work Info": each job is a small table
+ * of employer, position, time period, location and description, label left
+ * in grey, value right, jobs separated by a dotted rule. No cards, no tags.
+ */
 export function Work() {
-  const { experience } = useContent();
-  const groups = groupByCompany(experience);
+  const { experience, profile } = useContent();
+  const jobs = groupByCompany(experience).map((group) => group.jobs[0]);
 
   return (
-    <Section
-      id="work"
-      reel="01"
-      slug="Experience"
-      title="Where the hours went."
-      lead="Growth on one side, engineering on the other, and a stretch of community work that turned out to be the same skill in different clothes."
-    >
-      <ol>
-        {groups.map((group, i) => {
-          const lead = group.jobs[0];
-
-          return (
-            <li key={group.company}>
-              <Reveal delay={Math.min(i, 4) * 0.04}>
-                <article
-                  className="group grid gap-6 border-t py-9 transition-colors md:grid-cols-12"
-                  style={{ borderColor: "var(--edge)" }}
-                  onMouseEnter={(e) => {
-                    e.currentTarget.style.background = "var(--ink-2)";
-                  }}
-                  onMouseLeave={(e) => {
-                    e.currentTarget.style.background = "transparent";
-                  }}
-                >
-                  <div className="md:col-span-4">
-                    <div className="flex items-center gap-3">
-                      <span className="slug">{KIND_LABEL[lead.kind] ?? lead.kind}</span>
-                      {lead.current ? (
-                        <span
-                          className="slug flex items-center gap-1.5"
-                          style={{ color: "var(--mark)" }}
-                        >
-                          <span
-                            className="h-1.5 w-1.5 rounded-full"
-                            style={{ background: "var(--mark)" }}
-                          />
-                          Now
-                        </span>
-                      ) : null}
-                    </div>
-
-                    <h3
-                      className="display mt-3 text-[1.5rem] leading-tight"
-                      style={{ color: "var(--white)" }}
-                    >
-                      {group.company}
-                    </h3>
-
-                    <p className="mt-1.5 text-base" style={{ color: "var(--silver)" }}>
-                      {lead.role}
-                    </p>
-                    <p className="slug mt-3">{lead.period}</p>
-                    <p className="slug mt-1">{lead.location}</p>
-                  </div>
-
-                  <div className="md:col-span-8">
-                    <Role job={lead} />
-                  </div>
-                </article>
-              </Reveal>
-            </li>
-          );
-        })}
-      </ol>
+    <Section id="work" slug="work info">
+      <div>
+        {jobs.map((job, i) => (
+          <dl key={`${job.company}-${job.role}`} className={i ? "dotted-top mt-2.5 pt-2.5" : ""}>
+            <Row label="employer">
+              {job.current && profile.companyUrl && job.company === profile.company ? (
+                <a href={profile.companyUrl} target="_blank" rel="noreferrer" className="fb-link font-bold">
+                  {job.company}
+                </a>
+              ) : (
+                <span className="font-bold" style={{ color: "var(--mark)" }}>
+                  {job.company}
+                </span>
+              )}
+            </Row>
+            <Row label="position">{job.role}</Row>
+            <Row label="time period">{job.period}</Row>
+            {job.location ? <Row label="location">{job.location}</Row> : null}
+            {job.points.length ? (
+              <Row label="description">
+                {job.points.map((point) => (
+                  <p key={point.slice(0, 24)}>
+                    <Marked>{point}</Marked>
+                  </p>
+                ))}
+              </Row>
+            ) : null}
+            {job.shots?.length ? (
+              <Row label="photos">
+                <Shots shots={job.shots} />
+              </Row>
+            ) : null}
+          </dl>
+        ))}
+      </div>
     </Section>
   );
 }
