@@ -1,7 +1,4 @@
-import { motion, useReducedMotion } from "motion/react";
 import type { ReactNode } from "react";
-
-const EASE = [0.22, 0.61, 0.36, 1] as const;
 
 interface RevealProps {
   children: ReactNode;
@@ -10,37 +7,17 @@ interface RevealProps {
   className?: string;
 }
 
-/** One-shot scroll reveal. Instant when the user prefers reduced motion. */
-export function Reveal({ children, delay = 0, y = 26, className }: RevealProps) {
-  const reduced = useReducedMotion();
-  if (reduced) return <div className={className}>{children}</div>;
-
-  return (
-    <motion.div
-      className={className}
-      initial={{ opacity: 0, y }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-12% 0px -8% 0px" }}
-      transition={{ duration: 0.65, delay, ease: EASE }}
-    >
-      {children}
-    </motion.div>
-  );
+/**
+ * Formerly a scroll reveal. Content now renders immediately: a 2009 page did
+ * not animate in, and hiding sections until they were scrolled to meant you
+ * had to scroll just to find out what was on the page. Kept as a plain
+ * wrapper so the call sites stay unchanged.
+ */
+export function Reveal({ children, className }: RevealProps) {
+  return <div className={className}>{children}</div>;
 }
 
-/** Staggered entrance used by the hero on page load. */
-export function Enter({ children, delay = 0, y = 18, className }: RevealProps) {
-  const reduced = useReducedMotion();
-  if (reduced) return <div className={className}>{children}</div>;
-
-  return (
-    <motion.div
-      className={className}
-      initial={{ opacity: 0, y }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.8, delay, ease: EASE }}
-    >
-      {children}
-    </motion.div>
-  );
+/** Same, for the old page-load entrance. */
+export function Enter({ children, className }: RevealProps) {
+  return <div className={className}>{children}</div>;
 }
