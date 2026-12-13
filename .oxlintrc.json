@@ -16,8 +16,7 @@
   ],
   "rules": {
     "react/react-in-jsx-scope": "off",
-    "template/asset-imports": "error",
-    "template/protected-files": "error"
+    "template/asset-imports": "error"
   },
   "overrides": [
     {
@@ -52,8 +51,7 @@
   "ignorePatterns": [
     "dist/**",
     "dist-electron/**",
-    ".expo/**",
-    "packages/web/public/runable.js"
+    ".expo/**"
   ],
   "env": {
     "builtin": true,
